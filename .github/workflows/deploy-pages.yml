@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -30,10 +30,18 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Verify dashboard files
+        run: |
+          pwd
+          ls -la
+          ls -la stage1-prototype
+          ls -la stage1-prototype/data
+          ls -la stage1-prototype/data/monthly
+
       - name: Upload ICU dashboard
         uses: actions/upload-pages-artifact@v4
         with:
-          path: "./stage1-prototype"
+          path: stage1-prototype
 
       - name: Deploy to GitHub Pages
         id: deployment
