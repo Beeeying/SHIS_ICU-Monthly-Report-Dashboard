@@ -1054,7 +1054,6 @@ function renderOverviewMortalityByWardChart(dataset) {
         false
     });
 
-
   chartInstances[chartKey] =
     new Chart(
       canvas,

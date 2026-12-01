@@ -775,6 +775,254 @@ h3 {
     repeat(2, minmax(0, 1fr));
 }
 
+.clinical-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.clinical-panel,
+.diagnosis-table-panel {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.clinical-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 190px;
+}
+
+.clinical-panel-header,
+.diagnosis-table-header {
+  padding: 14px 16px 0;
+}
+
+.clinical-panel-header h3,
+.diagnosis-table-header h3 {
+  margin-bottom: 2px;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.clinical-panel-header p,
+.diagnosis-table-header p {
+  margin-bottom: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.clinical-bars,
+.icd-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px 16px 18px;
+  flex: 1;
+  justify-content: center;
+}
+
+.bar-row,
+.icd-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 2.4fr) 24px;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar-label,
+.icd-label {
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: 0.68rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-track,
+.icd-track {
+  position: relative;
+  width: 100%;
+  height: 11px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: repeating-linear-gradient(
+    to right,
+    #f8f9fb 0,
+    #f8f9fb calc(10% - 1px),
+    #e7eaf1 calc(10% - 1px),
+    #e7eaf1 10%
+  );
+}
+
+.bar-track::after,
+.icd-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(10% - 1px),
+    rgba(255, 255, 255, 0.34) calc(10% - 1px),
+    rgba(255, 255, 255, 0.34) 10%
+  );
+}
+
+.bar-fill,
+.icd-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+}
+
+.bar-value,
+.icd-value {
+  color: var(--color-text-secondary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.diagnosis-pie-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 170px;
+  padding: 8px 16px 14px;
+  flex: 1;
+}
+
+.donut-chart {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--color-primary) 0 58.5%,
+    var(--color-secondary) 58.5% 75.6%,
+    var(--color-blue) 75.6% 90.2%,
+    #c8ceda 90.2% 100%
+  );
+}
+
+.donut-chart::before {
+  content: "";
+  position: absolute;
+  inset: 25px;
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.donut-center strong {
+  color: var(--color-text-primary);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.donut-center span {
+  margin-top: 3px;
+  color: var(--color-text-secondary);
+  font-size: 0.58rem;
+}
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 118px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.donut-legend li {
+  display: grid;
+  grid-template-columns: 8px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-secondary);
+  font-size: 0.68rem;
+}
+
+.donut-legend strong {
+  color: var(--color-text-primary);
+}
+
+.legend-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.swatch-ncd { background: var(--color-primary); }
+.swatch-infectious { background: var(--color-secondary); }
+.swatch-surgery { background: var(--color-blue); }
+.swatch-other { background: #c8ceda; }
+
+.diagnosis-table-panel {
+  grid-column: 1 / -1;
+}
+
+.diagnosis-table-panel .diagnosis-table-header {
+  flex: 0 0 auto;
+}
+
+.diagnosis-table-wrap {
+  overflow-x: auto;
+  padding: 10px 16px 16px;
+}
+
+.diagnosis-table-wrap table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.diagnosis-table-wrap th {
+  padding: 8px 10px;
+  background: var(--color-surface-soft);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.65rem;
+  text-align: left;
+}
+
+.diagnosis-table-wrap td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #eef0f4;
+  color: var(--color-text-primary);
+  font-size: 0.72rem;
+}
+
+.diagnosis-table-wrap tr:last-child td {
+  border-bottom: 0;
+}
+
 .chart-card {
   min-height: 350px;
 
@@ -1214,6 +1462,14 @@ tbody tr:last-child td {
 
   .chart-grid-2 {
     grid-template-columns: 1fr;
+  }
+
+  .clinical-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .diagnosis-table-panel {
+    grid-column: auto;
   }
 
   .chart-card {

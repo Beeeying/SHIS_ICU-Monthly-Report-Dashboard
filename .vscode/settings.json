@@ -1,0 +1,7 @@
+{
+    "liveServer.settings.port": 5501,
+    "chat.tools.urls.autoApprove": {
+        "https://code.visualstudio.com": true,
+        "https://github.com/microsoft/vscode/wiki/*": true
+    }
+}
