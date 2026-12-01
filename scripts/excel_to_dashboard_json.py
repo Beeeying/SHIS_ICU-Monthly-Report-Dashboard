@@ -8,8 +8,10 @@ The script:
   3. Builds All / ICU / HDU dashboard datasets.
   4. Runs reconciliation QA before export.
   5. Writes a per-month JSON file.
-  6. Updates one fixed-name combined JSON file so dashboard.js never needs
-     a month-specific filename change.
+  6. Rebuilds one fixed-name combined JSON exclusively from the validated
+     per-month JSON archive under stage1-prototype/data/monthly/.
+  7. Derives admission source and disposition from raw fields instead of
+     fragile Excel display formulas (e.g. XLOOKUP caches that can become #NAME?).
 
 Dependency:
     pip install openpyxl
@@ -18,8 +20,8 @@ Example (run from repository root):
     python scripts/excel_to_dashboard_json.py input/ICU_Report_Nov_2026.xlsx
 
 Default outputs:
-    data/monthly/2026-11.json
-    data/icu_monthly_data_all.json
+    stage1-prototype/data/monthly/2026-11.json
+    stage1-prototype/data/icu_monthly_data_all.json
 """
 
 from __future__ import annotations
@@ -58,6 +60,11 @@ DISPOSITION_ORDER = [
     "Transfer to Another Facility",
     "Discharge Home From ICU",
 ]
+
+EXCEL_ERROR_VALUES = {
+    "#NAME?", "#VALUE!", "#REF!", "#N/A", "#DIV/0!", "#NUM!", "#NULL!"
+}
+
 
 # Canonical header -> accepted aliases. Add aliases here if a future workbook
 # changes only a column label but preserves the same meaning.
@@ -166,6 +173,18 @@ def clean_text(value: Any) -> str:
     return str(value).strip()
 
 
+def is_excel_error(value: Any) -> bool:
+    return clean_text(value).upper() in EXCEL_ERROR_VALUES
+
+
+def validate_no_excel_errors(row_num: int, values: Dict[str, Any]) -> List[str]:
+    errors: List[str] = []
+    for field, value in values.items():
+        if is_excel_error(value):
+            errors.append(f"{field} contains Excel error {clean_text(value)}")
+    return errors
+
+
 def as_date(value: Any) -> Optional[date]:
     if value is None or value == "":
         return None
@@ -271,8 +290,10 @@ def derive_death_flag(discharge_type: Any, disposition: str = "") -> int:
 def derive_disposition(status: Any, discharge_type: Any) -> str:
     status_text = clean_text(status).lower()
     dtype = clean_text(discharge_type).upper()
-    if status_text in {"admitted", "in admission", "current", "active"} and not dtype:
+
+    if status_text in {"admitted", "in admission", "current", "active"}:
         return "Still in Admission"
+
     mapping = {
         "TW": "Transfer to General Ward",
         "DTH": "Death in ICU",
@@ -281,12 +302,13 @@ def derive_disposition(status: Any, discharge_type: Any) -> str:
         "DIED": "Death in ICU",
         "DH": "Discharge Home From ICU",
         "TF": "Transfer to Another Facility",
+        "AMA": "Discharge Against Medical Advice (AMA)",
     }
     if dtype in mapping:
         return mapping[dtype]
-    if status_text in {"admitted", "in admission", "current", "active"}:
-        return "Still in Admission"
-    return clean_text(discharge_type) or "Unknown"
+    if not dtype:
+        return "Unknown / Not Recorded"
+    return clean_text(discharge_type)
 
 
 def derive_admission_source(raw_value: Any) -> str:
@@ -295,12 +317,19 @@ def derive_admission_source(raw_value: Any) -> str:
         return "Source Not Captured"
     low = text.lower()
     if low in {"icu", "hdu"}:
-        # These values describe an internal critical-care location rather than
-        # the source before ICU/HDU admission in the validated workbook logic.
+        # ICU/HDU here usually describe the current critical-care location,
+        # not the source before the ICU/HDU admission episode.
         return "Source Not Captured"
-    if low in {"operation theater", "operation theatre", "operating theater", "operating theatre"}:
-        return "Operation Theater"
-    return text
+    mapping = {
+        "operation theater": "Operation Theater",
+        "operation theatre": "Operation Theater",
+        "operating theater": "Operation Theater",
+        "operating theatre": "Operation Theater",
+        "gyneoclogy ward": "Gynecology Ward",
+        "gynaecology ward": "Gynecology Ward",
+        "gynecology ward": "Gynecology Ward",
+    }
+    return mapping.get(low, text)
 
 
 def extract_icd_code(primary_diagnosis: str) -> str:
@@ -419,25 +448,54 @@ def load_records(path: Path, sheet_override: Optional[str] = None) -> Tuple[List
             errors.append(f"Excel row {r}: " + "; ".join(row_errors))
             continue
 
-        helper_age_group = clean_text(row_value(ws, r, mapping, "Age Group"))
-        helper_disposition = clean_text(row_value(ws, r, mapping, "Discharge Outcome Display"))
-        helper_source = clean_text(row_value(ws, r, mapping, "Admission Source Display"))
-        helper_icd_short = clean_text(row_value(ws, r, mapping, "Primary Diagnosis ICD-10 Short Label"))
-        helper_icd_full = clean_text(row_value(ws, r, mapping, "Primary Diagnosis ICD-10 Chapter"))
-        helper_death = as_float(row_value(ws, r, mapping, "Death Flag"))
+        # IMPORTANT: do not rely on Excel helper/display formulas for
+        # admission source or disposition. Some workbook versions cache XLOOKUP
+        # formulas as #NAME?, which would otherwise leak into the JSON.
+        raw_sex = row_value(ws, r, mapping, "Sex")
+        raw_admitted_from = row_value(ws, r, mapping, "Admitted From")
+        raw_status = row_value(ws, r, mapping, "Status")
+        raw_discharge_type = row_value(ws, r, mapping, "Discharge Type")
+        raw_icd_full = row_value(ws, r, mapping, "Primary Diagnosis ICD-10 Chapter")
+        raw_icd_short = row_value(ws, r, mapping, "Primary Diagnosis ICD-10 Short Label")
+        raw_age_group = row_value(ws, r, mapping, "Age Group")
+        raw_death_flag = row_value(ws, r, mapping, "Death Flag")
 
-        status = clean_text(row_value(ws, r, mapping, "Status"))
-        discharge_type = clean_text(row_value(ws, r, mapping, "Discharge Type"))
-        disposition = helper_disposition or derive_disposition(status, discharge_type)
-        death = int(helper_death) if helper_death in (0, 1) else derive_death_flag(discharge_type, disposition)
+        source_errors = validate_no_excel_errors(
+            r,
+            {
+                "Sex": raw_sex,
+                "Admitted From": raw_admitted_from,
+                "Status": raw_status,
+                "Discharge Type": raw_discharge_type,
+                "Primary Diagnosis": primary_dx,
+                "Primary Diagnosis Category": category,
+                "Primary Diagnosis ICD-10 Chapter": raw_icd_full,
+            },
+        )
+        if source_errors:
+            errors.append(f"Excel row {r}: " + "; ".join(source_errors))
+            continue
+
+        status = clean_text(raw_status)
+        discharge_type = clean_text(raw_discharge_type)
+        disposition = derive_disposition(status, discharge_type)
+        death = derive_death_flag(discharge_type, disposition)
+
+        helper_icd_full = clean_text(raw_icd_full)
+        helper_icd_short = clean_text(raw_icd_short)
+        if is_excel_error(helper_icd_short):
+            helper_icd_short = ""
+        helper_age_group = clean_text(raw_age_group)
+        if is_excel_error(helper_age_group):
+            helper_age_group = ""
 
         records.append(
             PatientRecord(
                 ward=ward,
                 admitted_date=admitted,
                 age=float(age),
-                sex=normalize_sex(row_value(ws, r, mapping, "Sex")),
-                admitted_from=clean_text(row_value(ws, r, mapping, "Admitted From")),
+                sex=normalize_sex(raw_sex),
+                admitted_from=clean_text(raw_admitted_from),
                 status=status,
                 discharge_type=discharge_type,
                 discharge_date=as_date(row_value(ws, r, mapping, "Discharge Date")),
@@ -447,7 +505,7 @@ def load_records(path: Path, sheet_override: Optional[str] = None) -> Tuple[List
                 icd_chapter_full=helper_icd_full,
                 age_group=helper_age_group or age_group(float(age)),
                 death_flag=death,
-                admission_source=helper_source or derive_admission_source(row_value(ws, r, mapping, "Admitted From")),
+                admission_source=derive_admission_source(raw_admitted_from),
                 icd_short_label=helper_icd_short or derive_icd_short_label(primary_dx),
                 disposition=disposition,
             )
@@ -787,43 +845,75 @@ def blank_combined() -> Dict[str, Any]:
     }
 
 
-def update_combined(combined_path: Path, period: str, period_obj: Dict[str, Any]) -> Dict[str, Any]:
-    if combined_path.exists():
-        with combined_path.open("r", encoding="utf-8") as f:
-            combined = json.load(f)
-        if not isinstance(combined, dict) or "periods" not in combined:
-            raise ValidationError(
-                f"Existing combined JSON is not compatible with schema {SCHEMA_VERSION}: {combined_path}"
-            )
-    else:
-        combined = blank_combined()
+def is_valid_period_key(value: str) -> bool:
+    return bool(re.fullmatch(r"\d{4}-\d{2}", value or ""))
 
-    combined.setdefault("periods", {})[period] = period_obj
-    periods = sorted(combined["periods"].keys())
-    default_period = periods[-1]
 
-    combined.setdefault("metadata", {})["dashboard"] = DASHBOARD_NAME
-    combined["metadata"]["schemaVersion"] = SCHEMA_VERSION
+def extract_periods_from_json(path: Path) -> Dict[str, Any]:
+    try:
+        with path.open("r", encoding="utf-8") as f:
+            payload = json.load(f)
+    except Exception:
+        return {}
+
+    if isinstance(payload, dict) and isinstance(payload.get("periods"), dict):
+        return {
+            k: v
+            for k, v in payload["periods"].items()
+            if is_valid_period_key(k) and isinstance(v, dict) and "datasets" in v
+        }
+
+    # A per-month JSON is a period object itself.
+    if isinstance(payload, dict) and "datasets" in payload:
+        period = payload.get("metadata", {}).get("reportingPeriod")
+        if is_valid_period_key(period):
+            return {period: payload}
+    return {}
+
+
+def collect_monthly_periods(monthly_dir: Path) -> Tuple[Dict[str, Any], List[Path]]:
+    """Load all valid per-month JSON files from the monthly archive.
+
+    The monthly directory is the single source of truth for dashboard history.
+    Combined JSON files and legacy prototype files are intentionally ignored so
+    a stale or accidentally overwritten combined file cannot affect history.
+    """
+    periods: Dict[str, Any] = {}
+    sources: List[Path] = []
+
+    if not monthly_dir.exists():
+        return periods, sources
+
+    for path in sorted(monthly_dir.glob("*.json")):
+        found = extract_periods_from_json(path)
+        if not found:
+            continue
+        for key, value in found.items():
+            periods[key] = value
+        sources.append(path)
+
+    return periods, sources
+
+def build_combined(periods: Dict[str, Any]) -> Dict[str, Any]:
+    combined = blank_combined()
+    combined["periods"] = dict(sorted(periods.items()))
+    keys = sorted(combined["periods"].keys())
+    if not keys:
+        raise ValidationError("No monthly periods were available for the combined JSON.")
+
+    default_period = keys[-1]
     combined["metadata"]["defaultReportingPeriod"] = default_period
-    combined["metadata"]["availableReportingPeriods"] = periods
-    combined["metadata"]["privacy"] = {
-        "containsPatientNames": False,
-        "containsMobileNumbers": False,
-        "containsHealthIds": False,
-        "containsInpatientIds": False,
-    }
-
-    combined.setdefault("filters", {})["month"] = {
+    combined["metadata"]["availableReportingPeriods"] = keys
+    combined["filters"]["month"] = {
         "default": default_period,
         "options": [
             {
                 "value": p,
                 "label": combined["periods"][p].get("metadata", {}).get("periodLabel", p),
             }
-            for p in periods
+            for p in keys
         ],
     }
-    combined["filters"]["ward"] = {"default": "All", "options": ["All", "ICU", "HDU"]}
     return combined
 
 
@@ -861,14 +951,20 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--monthly-dir",
         type=Path,
-        default=Path("data/monthly"),
-        help="Directory for per-month JSON files (default: data/monthly)",
+        default=Path("stage1-prototype/data/monthly"),
+        help=(
+            "Directory for per-month JSON files "
+            "(default: stage1-prototype/data/monthly)"
+        ),
     )
     parser.add_argument(
         "--combined",
         type=Path,
-        default=Path("data/icu_monthly_data_all.json"),
-        help="Fixed combined JSON path (default: data/icu_monthly_data_all.json)",
+        default=Path("stage1-prototype/data/icu_monthly_data_all.json"),
+        help=(
+            "Fixed combined JSON path "
+            "(default: stage1-prototype/data/icu_monthly_data_all.json)"
+        ),
     )
     parser.add_argument(
         "--no-combine",
@@ -899,9 +995,14 @@ def main() -> int:
         write_json(monthly_path, period_obj)
 
         combined_path: Optional[Path] = None
+        historical_sources: List[Path] = []
         if not args.no_combine:
             combined_path = args.combined
-            combined = update_combined(combined_path, period, period_obj)
+            historical_periods, historical_sources = collect_monthly_periods(
+                args.monthly_dir
+            )
+            historical_periods[period] = period_obj
+            combined = build_combined(historical_periods)
             write_json(combined_path, combined)
 
         ov = period_obj["datasets"]["All"]["overview"]
@@ -915,6 +1016,12 @@ def main() -> int:
         print(f"Monthly JSON    : {monthly_path.resolve()}")
         if combined_path:
             print(f"Combined JSON   : {combined_path.resolve()}")
+            combined_periods = combined["metadata"]["availableReportingPeriods"]
+            print(f"Combined periods: {', '.join(combined_periods)}")
+            if historical_sources:
+                print("History sources :")
+                for source in historical_sources:
+                    print(f"  - {source}")
         print("=======================")
         return 0
 

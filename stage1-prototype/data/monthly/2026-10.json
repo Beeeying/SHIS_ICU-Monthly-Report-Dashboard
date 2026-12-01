@@ -1,0 +1,2190 @@
+{
+  "metadata": {
+    "dashboard": "HGH ICU Monthly Report Dashboard",
+    "sourceWorkbook": "ICU_Report_Oct_Final_Fixed.xlsx",
+    "reportingPeriod": "2026-10",
+    "periodLabel": "October 2026",
+    "reportStart": "2026-10-01",
+    "reportCutoff": "2026-10-31",
+    "dataThrough": "2026-10-31",
+    "cohortLabel": "October 2026 ICU/HDU Admission Cohort",
+    "cohortDefinition": "Patients admitted to ICU/HDU during October 2026; outcomes are followed through the same inpatient admission episode.",
+    "unitOfAnalysis": "Inpatient admission episode",
+    "mockData": false,
+    "privacy": {
+      "containsPatientNames": false,
+      "containsMobileNumbers": false,
+      "containsHealthIds": false,
+      "containsInpatientIds": false,
+      "deathCaseDetailsAreSynthetic": false,
+      "deathCaseIdsAreSynthetic": true,
+      "note": "Aggregate values and de-identified death-case attributes are derived from the validated October workbook. Synthetic case IDs are used; direct patient identifiers are excluded."
+    }
+  },
+  "datasets": {
+    "All": {
+      "overview": {
+        "totalAdmissions": 47,
+        "deaths": 15,
+        "mortalityRate": 31.9,
+        "meanAge": 46.21,
+        "medianAge": 47.0,
+        "meanLosDays": 4.04,
+        "medianLosDays": 3.0,
+        "currentlyAdmitted": 5,
+        "discharged": 42
+      },
+      "overviewCharts": {
+        "mortalityByWard": [
+          {
+            "label": "ICU",
+            "admissions": 14,
+            "deaths": 6,
+            "mortalityRate": 42.9
+          },
+          {
+            "label": "HDU",
+            "admissions": 33,
+            "deaths": 9,
+            "mortalityRate": 27.3
+          }
+        ],
+        "admissionsOverTime": [
+          {
+            "date": "2026-10-01",
+            "count": 1
+          },
+          {
+            "date": "2026-10-02",
+            "count": 3
+          },
+          {
+            "date": "2026-10-03",
+            "count": 0
+          },
+          {
+            "date": "2026-10-04",
+            "count": 2
+          },
+          {
+            "date": "2026-10-05",
+            "count": 2
+          },
+          {
+            "date": "2026-10-06",
+            "count": 1
+          },
+          {
+            "date": "2026-10-07",
+            "count": 1
+          },
+          {
+            "date": "2026-10-08",
+            "count": 3
+          },
+          {
+            "date": "2026-10-09",
+            "count": 2
+          },
+          {
+            "date": "2026-10-10",
+            "count": 1
+          },
+          {
+            "date": "2026-10-11",
+            "count": 5
+          },
+          {
+            "date": "2026-10-12",
+            "count": 2
+          },
+          {
+            "date": "2026-10-13",
+            "count": 2
+          },
+          {
+            "date": "2026-10-14",
+            "count": 1
+          },
+          {
+            "date": "2026-10-15",
+            "count": 2
+          },
+          {
+            "date": "2026-10-16",
+            "count": 1
+          },
+          {
+            "date": "2026-10-17",
+            "count": 2
+          },
+          {
+            "date": "2026-10-18",
+            "count": 1
+          },
+          {
+            "date": "2026-10-19",
+            "count": 2
+          },
+          {
+            "date": "2026-10-20",
+            "count": 1
+          },
+          {
+            "date": "2026-10-21",
+            "count": 1
+          },
+          {
+            "date": "2026-10-22",
+            "count": 1
+          },
+          {
+            "date": "2026-10-23",
+            "count": 1
+          },
+          {
+            "date": "2026-10-24",
+            "count": 1
+          },
+          {
+            "date": "2026-10-25",
+            "count": 2
+          },
+          {
+            "date": "2026-10-26",
+            "count": 0
+          },
+          {
+            "date": "2026-10-27",
+            "count": 0
+          },
+          {
+            "date": "2026-10-28",
+            "count": 3
+          },
+          {
+            "date": "2026-10-29",
+            "count": 2
+          },
+          {
+            "date": "2026-10-30",
+            "count": 0
+          },
+          {
+            "date": "2026-10-31",
+            "count": 1
+          }
+        ],
+        "losByWard": [
+          {
+            "label": "ICU",
+            "meanLos": 4.5,
+            "medianLos": 4.0
+          },
+          {
+            "label": "HDU",
+            "meanLos": 3.85,
+            "medianLos": 3.0
+          }
+        ]
+      },
+      "patientProfile": {
+        "summary": {
+          "totalAdmissions": 47,
+          "meanAge": 46.21,
+          "medianAge": 47.0,
+          "meanLosDays": 4.04,
+          "medianLosDays": 3.0
+        },
+        "ageGroupDistribution": [
+          {
+            "label": "<18",
+            "count": 5,
+            "percentage": 10.6
+          },
+          {
+            "label": "18–39",
+            "count": 16,
+            "percentage": 34.0
+          },
+          {
+            "label": "40–59",
+            "count": 8,
+            "percentage": 17.0
+          },
+          {
+            "label": "60–79",
+            "count": 16,
+            "percentage": 34.0
+          },
+          {
+            "label": "80+",
+            "count": 2,
+            "percentage": 4.3
+          }
+        ],
+        "sexDistribution": [
+          {
+            "label": "Male",
+            "count": 24,
+            "percentage": 51.1
+          },
+          {
+            "label": "Female",
+            "count": 23,
+            "percentage": 48.9
+          }
+        ],
+        "wardDistribution": [
+          {
+            "label": "ICU",
+            "count": 14,
+            "percentage": 29.8
+          },
+          {
+            "label": "HDU",
+            "count": 33,
+            "percentage": 70.2
+          }
+        ],
+        "losDistribution": [
+          {
+            "label": "1 day",
+            "count": 6,
+            "percentage": 12.8
+          },
+          {
+            "label": "2–3 days",
+            "count": 20,
+            "percentage": 42.6
+          },
+          {
+            "label": "4–7 days",
+            "count": 15,
+            "percentage": 31.9
+          },
+          {
+            "label": "8+ days",
+            "count": 6,
+            "percentage": 12.8
+          }
+        ]
+      },
+      "clinicalProfile": {
+        "admissionSource": [
+          {
+            "label": "Operation Theater",
+            "count": 20,
+            "percentage": 42.6
+          },
+          {
+            "label": "Source Not Captured",
+            "count": 27,
+            "percentage": 57.4
+          }
+        ],
+        "disposition": [
+          {
+            "label": "Transfer to General Ward",
+            "count": 22,
+            "percentage": 46.8
+          },
+          {
+            "label": "Death in ICU",
+            "count": 15,
+            "percentage": 31.9
+          },
+          {
+            "label": "Still in Admission",
+            "count": 5,
+            "percentage": 10.6
+          },
+          {
+            "label": "Transfer to Another Facility",
+            "count": 2,
+            "percentage": 4.3
+          },
+          {
+            "label": "Discharge Home From ICU",
+            "count": 3,
+            "percentage": 6.4
+          }
+        ],
+        "diagnosisCategory": [
+          {
+            "label": "NCD",
+            "count": 18,
+            "percentage": 38.3
+          },
+          {
+            "label": "Infectious",
+            "count": 12,
+            "percentage": 25.5
+          },
+          {
+            "label": "Surgery",
+            "count": 11,
+            "percentage": 23.4
+          },
+          {
+            "label": "Other",
+            "count": 6,
+            "percentage": 12.8
+          }
+        ],
+        "icdChapter": [
+          {
+            "label": "Circulatory",
+            "count": 6,
+            "percentage": 12.8
+          },
+          {
+            "label": "Congenital",
+            "count": 1,
+            "percentage": 2.1
+          },
+          {
+            "label": "Digestive",
+            "count": 5,
+            "percentage": 10.6
+          },
+          {
+            "label": "Endocrine / Metabolic",
+            "count": 4,
+            "percentage": 8.5
+          },
+          {
+            "label": "Genitourinary",
+            "count": 3,
+            "percentage": 6.4
+          },
+          {
+            "label": "Health Status / Contact",
+            "count": 2,
+            "percentage": 4.3
+          },
+          {
+            "label": "Infectious / Parasitic",
+            "count": 4,
+            "percentage": 8.5
+          },
+          {
+            "label": "Injury / Poisoning",
+            "count": 4,
+            "percentage": 8.5
+          },
+          {
+            "label": "Neoplasms",
+            "count": 1,
+            "percentage": 2.1
+          },
+          {
+            "label": "Nervous System",
+            "count": 3,
+            "percentage": 6.4
+          },
+          {
+            "label": "Pregnancy / Childbirth",
+            "count": 5,
+            "percentage": 10.6
+          },
+          {
+            "label": "Respiratory",
+            "count": 5,
+            "percentage": 10.6
+          },
+          {
+            "label": "Symptoms / Abnormal Findings",
+            "count": 4,
+            "percentage": 8.5
+          }
+        ],
+        "primaryDiagnosisCounts": [
+          {
+            "label": "E11.10 - Type 2 diabetes mellitus with ketoacidosis without coma",
+            "count": 2
+          },
+          {
+            "label": "I63 - Cerebral infarction",
+            "count": 2
+          },
+          {
+            "label": "J44.1 - Chronic obstructive pulmonary disease with (acute) exacerbation",
+            "count": 2
+          },
+          {
+            "label": "J96.01 - Acute respiratory failure with hypoxia",
+            "count": 2
+          },
+          {
+            "label": "N18.6 - End stage renal disease",
+            "count": 2
+          },
+          {
+            "label": "O72 - Postpartum hemorrhage",
+            "count": 2
+          },
+          {
+            "label": "R57.0 - Cardiogenic shock",
+            "count": 2
+          },
+          {
+            "label": "A06 - Amebiasis",
+            "count": 1
+          },
+          {
+            "label": "A15 - Respiratory tuberculosis",
+            "count": 1
+          },
+          {
+            "label": "A19.9 - Miliary tuberculosis, unspecified",
+            "count": 1
+          },
+          {
+            "label": "B50.0 - Plasmodium falciparum malaria with cerebral complications",
+            "count": 1
+          },
+          {
+            "label": "C62.00 - Malignant neoplasm of unspecified undescended testis",
+            "count": 1
+          },
+          {
+            "label": "E03.5 - Myxedema coma",
+            "count": 1
+          },
+          {
+            "label": "E10.11 - Type 1 diabetes mellitus with ketoacidosis with coma",
+            "count": 1
+          },
+          {
+            "label": "G03.8 - Meningitis due to other specified causes",
+            "count": 1
+          },
+          {
+            "label": "G61.0 - Guillain-Barre syndrome",
+            "count": 1
+          },
+          {
+            "label": "G93.41 - Metabolic encephalopathy",
+            "count": 1
+          },
+          {
+            "label": "I26 - Pulmonary embolism",
+            "count": 1
+          },
+          {
+            "label": "I48.2 - Chronic atrial fibrillation",
+            "count": 1
+          },
+          {
+            "label": "I50.1 - Left ventricular failure, unspecified",
+            "count": 1
+          },
+          {
+            "label": "I61.0 - Nontraumatic intracerebral hemorrhage in hemisphere, subcortical",
+            "count": 1
+          },
+          {
+            "label": "J69.0 - Pneumonitis due to inhalation of food and vomit",
+            "count": 1
+          },
+          {
+            "label": "K35.2 - Acute appendicitis with generalized peritonitis",
+            "count": 1
+          },
+          {
+            "label": "K35.21 - Acute appendicitis with generalized peritonitis, with abscess",
+            "count": 1
+          },
+          {
+            "label": "K35.32 - Acute appendicitis with perforation and localized peritonitis, without abscess",
+            "count": 1
+          },
+          {
+            "label": "K72.11 - Chronic hepatic failure with coma",
+            "count": 1
+          },
+          {
+            "label": "K74 - Fibrosis and cirrhosis of liver",
+            "count": 1
+          },
+          {
+            "label": "N17 - Acute kidney failure",
+            "count": 1
+          },
+          {
+            "label": "O14 - Pre-eclampsia",
+            "count": 1
+          },
+          {
+            "label": "O15 - Eclampsia",
+            "count": 1
+          },
+          {
+            "label": "O71.1 - Rupture of uterus during labor",
+            "count": 1
+          },
+          {
+            "label": "Q39.1 - Atresia of esophagus with tracheo-esophageal fistula",
+            "count": 1
+          },
+          {
+            "label": "R57 - Shock, not elsewhere classified",
+            "count": 1
+          },
+          {
+            "label": "R65.21 - Severe sepsis with septic shock",
+            "count": 1
+          },
+          {
+            "label": "S02.0XXA - Fracture of vault of skull, initial encounter for closed fracture",
+            "count": 1
+          },
+          {
+            "label": "S06.301A - Unspecified focal traumatic brain injury with loss of consciousness of 30 minutes or less, initial encounter",
+            "count": 1
+          },
+          {
+            "label": "S31.6 - Open wound of abdominal wall with penetration into peritoneal cavity",
+            "count": 1
+          },
+          {
+            "label": "T31.50 - Burns involving 50-59% of body surface with 0% to 9% third degree burns",
+            "count": 1
+          },
+          {
+            "label": "Z89.212 - Acquired absence of left upper limb below elbow",
+            "count": 1
+          },
+          {
+            "label": "Z93.2 - Ileostomy status",
+            "count": 1
+          }
+        ]
+      },
+      "mortalityReview": {
+        "summary": {
+          "deathCases": 15,
+          "mortalityRate": 31.9,
+          "meanAge": 54.93,
+          "medianAge": 60.0,
+          "meanLosDays": 2.67,
+          "medianLosDays": 2.0
+        },
+        "diagnosisCategory": [
+          {
+            "label": "NCD",
+            "count": 7,
+            "percentage": 46.7
+          },
+          {
+            "label": "Infectious",
+            "count": 4,
+            "percentage": 26.7
+          },
+          {
+            "label": "Surgery",
+            "count": 1,
+            "percentage": 6.7
+          },
+          {
+            "label": "Other",
+            "count": 3,
+            "percentage": 20.0
+          }
+        ],
+        "icdChapter": [
+          {
+            "label": "Circulatory",
+            "count": 2,
+            "percentage": 13.3
+          },
+          {
+            "label": "Digestive",
+            "count": 3,
+            "percentage": 20.0
+          },
+          {
+            "label": "Endocrine / Metabolic",
+            "count": 2,
+            "percentage": 13.3
+          },
+          {
+            "label": "Infectious / Parasitic",
+            "count": 2,
+            "percentage": 13.3
+          },
+          {
+            "label": "Injury / Poisoning",
+            "count": 2,
+            "percentage": 13.3
+          },
+          {
+            "label": "Neoplasms",
+            "count": 1,
+            "percentage": 6.7
+          },
+          {
+            "label": "Respiratory",
+            "count": 2,
+            "percentage": 13.3
+          },
+          {
+            "label": "Symptoms / Abnormal Findings",
+            "count": 1,
+            "percentage": 6.7
+          }
+        ],
+        "losDistribution": [
+          {
+            "label": "1 day",
+            "count": 3,
+            "percentage": 20.0
+          },
+          {
+            "label": "2–3 days",
+            "count": 8,
+            "percentage": 53.3
+          },
+          {
+            "label": "4–7 days",
+            "count": 4,
+            "percentage": 26.7
+          },
+          {
+            "label": "8+ days",
+            "count": 0,
+            "percentage": 0.0
+          }
+        ],
+        "admissionSource": [
+          {
+            "label": "Operation Theater",
+            "count": 4,
+            "percentage": 26.7
+          },
+          {
+            "label": "Source Not Captured",
+            "count": 11,
+            "percentage": 73.3
+          }
+        ],
+        "primaryDiagnosisCounts": [
+          {
+            "label": "A15 - Respiratory tuberculosis",
+            "count": 1
+          },
+          {
+            "label": "A19.9 - Miliary tuberculosis, unspecified",
+            "count": 1
+          },
+          {
+            "label": "C62.00 - Malignant neoplasm of unspecified undescended testis",
+            "count": 1
+          },
+          {
+            "label": "E10.11 - Type 1 diabetes mellitus with ketoacidosis with coma",
+            "count": 1
+          },
+          {
+            "label": "E11.10 - Type 2 diabetes mellitus with ketoacidosis without coma",
+            "count": 1
+          },
+          {
+            "label": "I61.0 - Nontraumatic intracerebral hemorrhage in hemisphere, subcortical",
+            "count": 1
+          },
+          {
+            "label": "I63 - Cerebral infarction",
+            "count": 1
+          },
+          {
+            "label": "J44.1 - Chronic obstructive pulmonary disease with (acute) exacerbation",
+            "count": 1
+          },
+          {
+            "label": "J96.01 - Acute respiratory failure with hypoxia",
+            "count": 1
+          },
+          {
+            "label": "K35.32 - Acute appendicitis with perforation and localized peritonitis, without abscess",
+            "count": 1
+          },
+          {
+            "label": "K72.11 - Chronic hepatic failure with coma",
+            "count": 1
+          },
+          {
+            "label": "K74 - Fibrosis and cirrhosis of liver",
+            "count": 1
+          },
+          {
+            "label": "R57.0 - Cardiogenic shock",
+            "count": 1
+          },
+          {
+            "label": "S06.301A - Unspecified focal traumatic brain injury with loss of consciousness of 30 minutes or less, initial encounter",
+            "count": 1
+          },
+          {
+            "label": "T31.50 - Burns involving 50-59% of body surface with 0% to 9% third degree burns",
+            "count": 1
+          }
+        ],
+        "deathCases": [
+          {
+            "caseId": "OCT-D001",
+            "ageGroup": "<18",
+            "sex": "Female",
+            "ward": "ICU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "NCD",
+            "icdChapter": "Endocrine / Metabolic",
+            "losDays": 4,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D002",
+            "ageGroup": "<18",
+            "sex": "Female",
+            "ward": "ICU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "Infectious",
+            "icdChapter": "Infectious / Parasitic",
+            "losDays": 2,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D003",
+            "ageGroup": "60–79",
+            "sex": "Male",
+            "ward": "HDU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "NCD",
+            "icdChapter": "Symptoms / Abnormal Findings",
+            "losDays": 7,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D004",
+            "ageGroup": "18–39",
+            "sex": "Female",
+            "ward": "HDU",
+            "admissionSource": "Operation Theater",
+            "diagnosisCategory": "Other",
+            "icdChapter": "Injury / Poisoning",
+            "losDays": 2,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D005",
+            "ageGroup": "40–59",
+            "sex": "Male",
+            "ward": "HDU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "NCD",
+            "icdChapter": "Neoplasms",
+            "losDays": 1,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D006",
+            "ageGroup": "18–39",
+            "sex": "Male",
+            "ward": "HDU",
+            "admissionSource": "Operation Theater",
+            "diagnosisCategory": "NCD",
+            "icdChapter": "Endocrine / Metabolic",
+            "losDays": 2,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D007",
+            "ageGroup": "60–79",
+            "sex": "Female",
+            "ward": "HDU",
+            "admissionSource": "Operation Theater",
+            "diagnosisCategory": "Other",
+            "icdChapter": "Digestive",
+            "losDays": 1,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D008",
+            "ageGroup": "40–59",
+            "sex": "Male",
+            "ward": "HDU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "Surgery",
+            "icdChapter": "Digestive",
+            "losDays": 2,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D009",
+            "ageGroup": "40–59",
+            "sex": "Female",
+            "ward": "ICU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "Infectious",
+            "icdChapter": "Respiratory",
+            "losDays": 2,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D010",
+            "ageGroup": "80+",
+            "sex": "Male",
+            "ward": "ICU",
+            "admissionSource": "Operation Theater",
+            "diagnosisCategory": "Infectious",
+            "icdChapter": "Respiratory",
+            "losDays": 5,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D011",
+            "ageGroup": "60–79",
+            "sex": "Male",
+            "ward": "HDU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "NCD",
+            "icdChapter": "Digestive",
+            "losDays": 2,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D012",
+            "ageGroup": "60–79",
+            "sex": "Male",
+            "ward": "ICU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "Other",
+            "icdChapter": "Injury / Poisoning",
+            "losDays": 5,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D013",
+            "ageGroup": "60–79",
+            "sex": "Male",
+            "ward": "HDU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "NCD",
+            "icdChapter": "Circulatory",
+            "losDays": 2,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D014",
+            "ageGroup": "60–79",
+            "sex": "Female",
+            "ward": "ICU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "Infectious",
+            "icdChapter": "Infectious / Parasitic",
+            "losDays": 1,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D015",
+            "ageGroup": "80+",
+            "sex": "Female",
+            "ward": "HDU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "NCD",
+            "icdChapter": "Circulatory",
+            "losDays": 2,
+            "disposition": "Death in ICU"
+          }
+        ]
+      }
+    },
+    "ICU": {
+      "overview": {
+        "totalAdmissions": 14,
+        "deaths": 6,
+        "mortalityRate": 42.9,
+        "meanAge": 46.71,
+        "medianAge": 44.0,
+        "meanLosDays": 4.5,
+        "medianLosDays": 4.0,
+        "currentlyAdmitted": 4,
+        "discharged": 10
+      },
+      "overviewCharts": {
+        "mortalityByWard": [
+          {
+            "label": "ICU",
+            "admissions": 14,
+            "deaths": 6,
+            "mortalityRate": 42.9
+          }
+        ],
+        "admissionsOverTime": [
+          {
+            "date": "2026-10-01",
+            "count": 0
+          },
+          {
+            "date": "2026-10-02",
+            "count": 0
+          },
+          {
+            "date": "2026-10-03",
+            "count": 0
+          },
+          {
+            "date": "2026-10-04",
+            "count": 0
+          },
+          {
+            "date": "2026-10-05",
+            "count": 1
+          },
+          {
+            "date": "2026-10-06",
+            "count": 0
+          },
+          {
+            "date": "2026-10-07",
+            "count": 1
+          },
+          {
+            "date": "2026-10-08",
+            "count": 1
+          },
+          {
+            "date": "2026-10-09",
+            "count": 0
+          },
+          {
+            "date": "2026-10-10",
+            "count": 0
+          },
+          {
+            "date": "2026-10-11",
+            "count": 0
+          },
+          {
+            "date": "2026-10-12",
+            "count": 0
+          },
+          {
+            "date": "2026-10-13",
+            "count": 0
+          },
+          {
+            "date": "2026-10-14",
+            "count": 0
+          },
+          {
+            "date": "2026-10-15",
+            "count": 1
+          },
+          {
+            "date": "2026-10-16",
+            "count": 1
+          },
+          {
+            "date": "2026-10-17",
+            "count": 0
+          },
+          {
+            "date": "2026-10-18",
+            "count": 1
+          },
+          {
+            "date": "2026-10-19",
+            "count": 0
+          },
+          {
+            "date": "2026-10-20",
+            "count": 1
+          },
+          {
+            "date": "2026-10-21",
+            "count": 1
+          },
+          {
+            "date": "2026-10-22",
+            "count": 1
+          },
+          {
+            "date": "2026-10-23",
+            "count": 1
+          },
+          {
+            "date": "2026-10-24",
+            "count": 1
+          },
+          {
+            "date": "2026-10-25",
+            "count": 1
+          },
+          {
+            "date": "2026-10-26",
+            "count": 0
+          },
+          {
+            "date": "2026-10-27",
+            "count": 0
+          },
+          {
+            "date": "2026-10-28",
+            "count": 0
+          },
+          {
+            "date": "2026-10-29",
+            "count": 2
+          },
+          {
+            "date": "2026-10-30",
+            "count": 0
+          },
+          {
+            "date": "2026-10-31",
+            "count": 0
+          }
+        ],
+        "losByWard": [
+          {
+            "label": "ICU",
+            "meanLos": 4.5,
+            "medianLos": 4.0
+          }
+        ]
+      },
+      "patientProfile": {
+        "summary": {
+          "totalAdmissions": 14,
+          "meanAge": 46.71,
+          "medianAge": 44.0,
+          "meanLosDays": 4.5,
+          "medianLosDays": 4.0
+        },
+        "ageGroupDistribution": [
+          {
+            "label": "<18",
+            "count": 3,
+            "percentage": 21.4
+          },
+          {
+            "label": "18–39",
+            "count": 4,
+            "percentage": 28.6
+          },
+          {
+            "label": "40–59",
+            "count": 1,
+            "percentage": 7.1
+          },
+          {
+            "label": "60–79",
+            "count": 5,
+            "percentage": 35.7
+          },
+          {
+            "label": "80+",
+            "count": 1,
+            "percentage": 7.1
+          }
+        ],
+        "sexDistribution": [
+          {
+            "label": "Male",
+            "count": 7,
+            "percentage": 50.0
+          },
+          {
+            "label": "Female",
+            "count": 7,
+            "percentage": 50.0
+          }
+        ],
+        "wardDistribution": [
+          {
+            "label": "ICU",
+            "count": 14,
+            "percentage": 100.0
+          }
+        ],
+        "losDistribution": [
+          {
+            "label": "1 day",
+            "count": 2,
+            "percentage": 14.3
+          },
+          {
+            "label": "2–3 days",
+            "count": 4,
+            "percentage": 28.6
+          },
+          {
+            "label": "4–7 days",
+            "count": 5,
+            "percentage": 35.7
+          },
+          {
+            "label": "8+ days",
+            "count": 3,
+            "percentage": 21.4
+          }
+        ]
+      },
+      "clinicalProfile": {
+        "admissionSource": [
+          {
+            "label": "Operation Theater",
+            "count": 4,
+            "percentage": 28.6
+          },
+          {
+            "label": "Source Not Captured",
+            "count": 10,
+            "percentage": 71.4
+          }
+        ],
+        "disposition": [
+          {
+            "label": "Transfer to General Ward",
+            "count": 3,
+            "percentage": 21.4
+          },
+          {
+            "label": "Death in ICU",
+            "count": 6,
+            "percentage": 42.9
+          },
+          {
+            "label": "Still in Admission",
+            "count": 4,
+            "percentage": 28.6
+          },
+          {
+            "label": "Discharge Home From ICU",
+            "count": 1,
+            "percentage": 7.1
+          }
+        ],
+        "diagnosisCategory": [
+          {
+            "label": "NCD",
+            "count": 5,
+            "percentage": 35.7
+          },
+          {
+            "label": "Infectious",
+            "count": 5,
+            "percentage": 35.7
+          },
+          {
+            "label": "Surgery",
+            "count": 3,
+            "percentage": 21.4
+          },
+          {
+            "label": "Other",
+            "count": 1,
+            "percentage": 7.1
+          }
+        ],
+        "icdChapter": [
+          {
+            "label": "Circulatory",
+            "count": 1,
+            "percentage": 7.1
+          },
+          {
+            "label": "Congenital",
+            "count": 1,
+            "percentage": 7.1
+          },
+          {
+            "label": "Endocrine / Metabolic",
+            "count": 2,
+            "percentage": 14.3
+          },
+          {
+            "label": "Genitourinary",
+            "count": 2,
+            "percentage": 14.3
+          },
+          {
+            "label": "Health Status / Contact",
+            "count": 1,
+            "percentage": 7.1
+          },
+          {
+            "label": "Infectious / Parasitic",
+            "count": 3,
+            "percentage": 21.4
+          },
+          {
+            "label": "Injury / Poisoning",
+            "count": 2,
+            "percentage": 14.3
+          },
+          {
+            "label": "Respiratory",
+            "count": 2,
+            "percentage": 14.3
+          }
+        ],
+        "primaryDiagnosisCounts": [
+          {
+            "label": "A06 - Amebiasis",
+            "count": 1
+          },
+          {
+            "label": "A15 - Respiratory tuberculosis",
+            "count": 1
+          },
+          {
+            "label": "A19.9 - Miliary tuberculosis, unspecified",
+            "count": 1
+          },
+          {
+            "label": "E03.5 - Myxedema coma",
+            "count": 1
+          },
+          {
+            "label": "E10.11 - Type 1 diabetes mellitus with ketoacidosis with coma",
+            "count": 1
+          },
+          {
+            "label": "I50.1 - Left ventricular failure, unspecified",
+            "count": 1
+          },
+          {
+            "label": "J44.1 - Chronic obstructive pulmonary disease with (acute) exacerbation",
+            "count": 1
+          },
+          {
+            "label": "J96.01 - Acute respiratory failure with hypoxia",
+            "count": 1
+          },
+          {
+            "label": "N17 - Acute kidney failure",
+            "count": 1
+          },
+          {
+            "label": "N18.6 - End stage renal disease",
+            "count": 1
+          },
+          {
+            "label": "Q39.1 - Atresia of esophagus with tracheo-esophageal fistula",
+            "count": 1
+          },
+          {
+            "label": "S06.301A - Unspecified focal traumatic brain injury with loss of consciousness of 30 minutes or less, initial encounter",
+            "count": 1
+          },
+          {
+            "label": "S31.6 - Open wound of abdominal wall with penetration into peritoneal cavity",
+            "count": 1
+          },
+          {
+            "label": "Z89.212 - Acquired absence of left upper limb below elbow",
+            "count": 1
+          }
+        ]
+      },
+      "mortalityReview": {
+        "summary": {
+          "deathCases": 6,
+          "mortalityRate": 42.9,
+          "meanAge": 52.33,
+          "medianAge": 57.5,
+          "meanLosDays": 3.17,
+          "medianLosDays": 3.0
+        },
+        "diagnosisCategory": [
+          {
+            "label": "NCD",
+            "count": 1,
+            "percentage": 16.7
+          },
+          {
+            "label": "Infectious",
+            "count": 4,
+            "percentage": 66.7
+          },
+          {
+            "label": "Surgery",
+            "count": 0,
+            "percentage": 0.0
+          },
+          {
+            "label": "Other",
+            "count": 1,
+            "percentage": 16.7
+          }
+        ],
+        "icdChapter": [
+          {
+            "label": "Endocrine / Metabolic",
+            "count": 1,
+            "percentage": 16.7
+          },
+          {
+            "label": "Infectious / Parasitic",
+            "count": 2,
+            "percentage": 33.3
+          },
+          {
+            "label": "Injury / Poisoning",
+            "count": 1,
+            "percentage": 16.7
+          },
+          {
+            "label": "Respiratory",
+            "count": 2,
+            "percentage": 33.3
+          }
+        ],
+        "losDistribution": [
+          {
+            "label": "1 day",
+            "count": 1,
+            "percentage": 16.7
+          },
+          {
+            "label": "2–3 days",
+            "count": 2,
+            "percentage": 33.3
+          },
+          {
+            "label": "4–7 days",
+            "count": 3,
+            "percentage": 50.0
+          },
+          {
+            "label": "8+ days",
+            "count": 0,
+            "percentage": 0.0
+          }
+        ],
+        "admissionSource": [
+          {
+            "label": "Operation Theater",
+            "count": 1,
+            "percentage": 16.7
+          },
+          {
+            "label": "Source Not Captured",
+            "count": 5,
+            "percentage": 83.3
+          }
+        ],
+        "primaryDiagnosisCounts": [
+          {
+            "label": "A15 - Respiratory tuberculosis",
+            "count": 1
+          },
+          {
+            "label": "A19.9 - Miliary tuberculosis, unspecified",
+            "count": 1
+          },
+          {
+            "label": "E10.11 - Type 1 diabetes mellitus with ketoacidosis with coma",
+            "count": 1
+          },
+          {
+            "label": "J44.1 - Chronic obstructive pulmonary disease with (acute) exacerbation",
+            "count": 1
+          },
+          {
+            "label": "J96.01 - Acute respiratory failure with hypoxia",
+            "count": 1
+          },
+          {
+            "label": "S06.301A - Unspecified focal traumatic brain injury with loss of consciousness of 30 minutes or less, initial encounter",
+            "count": 1
+          }
+        ],
+        "deathCases": [
+          {
+            "caseId": "OCT-D001",
+            "ageGroup": "<18",
+            "sex": "Female",
+            "ward": "ICU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "NCD",
+            "icdChapter": "Endocrine / Metabolic",
+            "losDays": 4,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D002",
+            "ageGroup": "<18",
+            "sex": "Female",
+            "ward": "ICU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "Infectious",
+            "icdChapter": "Infectious / Parasitic",
+            "losDays": 2,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D003",
+            "ageGroup": "40–59",
+            "sex": "Female",
+            "ward": "ICU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "Infectious",
+            "icdChapter": "Respiratory",
+            "losDays": 2,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D004",
+            "ageGroup": "80+",
+            "sex": "Male",
+            "ward": "ICU",
+            "admissionSource": "Operation Theater",
+            "diagnosisCategory": "Infectious",
+            "icdChapter": "Respiratory",
+            "losDays": 5,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D005",
+            "ageGroup": "60–79",
+            "sex": "Male",
+            "ward": "ICU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "Other",
+            "icdChapter": "Injury / Poisoning",
+            "losDays": 5,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D006",
+            "ageGroup": "60–79",
+            "sex": "Female",
+            "ward": "ICU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "Infectious",
+            "icdChapter": "Infectious / Parasitic",
+            "losDays": 1,
+            "disposition": "Death in ICU"
+          }
+        ]
+      }
+    },
+    "HDU": {
+      "overview": {
+        "totalAdmissions": 33,
+        "deaths": 9,
+        "mortalityRate": 27.3,
+        "meanAge": 46.0,
+        "medianAge": 47.0,
+        "meanLosDays": 3.85,
+        "medianLosDays": 3.0,
+        "currentlyAdmitted": 1,
+        "discharged": 32
+      },
+      "overviewCharts": {
+        "mortalityByWard": [
+          {
+            "label": "HDU",
+            "admissions": 33,
+            "deaths": 9,
+            "mortalityRate": 27.3
+          }
+        ],
+        "admissionsOverTime": [
+          {
+            "date": "2026-10-01",
+            "count": 1
+          },
+          {
+            "date": "2026-10-02",
+            "count": 3
+          },
+          {
+            "date": "2026-10-03",
+            "count": 0
+          },
+          {
+            "date": "2026-10-04",
+            "count": 2
+          },
+          {
+            "date": "2026-10-05",
+            "count": 1
+          },
+          {
+            "date": "2026-10-06",
+            "count": 1
+          },
+          {
+            "date": "2026-10-07",
+            "count": 0
+          },
+          {
+            "date": "2026-10-08",
+            "count": 2
+          },
+          {
+            "date": "2026-10-09",
+            "count": 2
+          },
+          {
+            "date": "2026-10-10",
+            "count": 1
+          },
+          {
+            "date": "2026-10-11",
+            "count": 5
+          },
+          {
+            "date": "2026-10-12",
+            "count": 2
+          },
+          {
+            "date": "2026-10-13",
+            "count": 2
+          },
+          {
+            "date": "2026-10-14",
+            "count": 1
+          },
+          {
+            "date": "2026-10-15",
+            "count": 1
+          },
+          {
+            "date": "2026-10-16",
+            "count": 0
+          },
+          {
+            "date": "2026-10-17",
+            "count": 2
+          },
+          {
+            "date": "2026-10-18",
+            "count": 0
+          },
+          {
+            "date": "2026-10-19",
+            "count": 2
+          },
+          {
+            "date": "2026-10-20",
+            "count": 0
+          },
+          {
+            "date": "2026-10-21",
+            "count": 0
+          },
+          {
+            "date": "2026-10-22",
+            "count": 0
+          },
+          {
+            "date": "2026-10-23",
+            "count": 0
+          },
+          {
+            "date": "2026-10-24",
+            "count": 0
+          },
+          {
+            "date": "2026-10-25",
+            "count": 1
+          },
+          {
+            "date": "2026-10-26",
+            "count": 0
+          },
+          {
+            "date": "2026-10-27",
+            "count": 0
+          },
+          {
+            "date": "2026-10-28",
+            "count": 3
+          },
+          {
+            "date": "2026-10-29",
+            "count": 0
+          },
+          {
+            "date": "2026-10-30",
+            "count": 0
+          },
+          {
+            "date": "2026-10-31",
+            "count": 1
+          }
+        ],
+        "losByWard": [
+          {
+            "label": "HDU",
+            "meanLos": 3.85,
+            "medianLos": 3.0
+          }
+        ]
+      },
+      "patientProfile": {
+        "summary": {
+          "totalAdmissions": 33,
+          "meanAge": 46.0,
+          "medianAge": 47.0,
+          "meanLosDays": 3.85,
+          "medianLosDays": 3.0
+        },
+        "ageGroupDistribution": [
+          {
+            "label": "<18",
+            "count": 2,
+            "percentage": 6.1
+          },
+          {
+            "label": "18–39",
+            "count": 12,
+            "percentage": 36.4
+          },
+          {
+            "label": "40–59",
+            "count": 7,
+            "percentage": 21.2
+          },
+          {
+            "label": "60–79",
+            "count": 11,
+            "percentage": 33.3
+          },
+          {
+            "label": "80+",
+            "count": 1,
+            "percentage": 3.0
+          }
+        ],
+        "sexDistribution": [
+          {
+            "label": "Male",
+            "count": 17,
+            "percentage": 51.5
+          },
+          {
+            "label": "Female",
+            "count": 16,
+            "percentage": 48.5
+          }
+        ],
+        "wardDistribution": [
+          {
+            "label": "HDU",
+            "count": 33,
+            "percentage": 100.0
+          }
+        ],
+        "losDistribution": [
+          {
+            "label": "1 day",
+            "count": 4,
+            "percentage": 12.1
+          },
+          {
+            "label": "2–3 days",
+            "count": 16,
+            "percentage": 48.5
+          },
+          {
+            "label": "4–7 days",
+            "count": 10,
+            "percentage": 30.3
+          },
+          {
+            "label": "8+ days",
+            "count": 3,
+            "percentage": 9.1
+          }
+        ]
+      },
+      "clinicalProfile": {
+        "admissionSource": [
+          {
+            "label": "Operation Theater",
+            "count": 16,
+            "percentage": 48.5
+          },
+          {
+            "label": "Source Not Captured",
+            "count": 17,
+            "percentage": 51.5
+          }
+        ],
+        "disposition": [
+          {
+            "label": "Transfer to General Ward",
+            "count": 19,
+            "percentage": 57.6
+          },
+          {
+            "label": "Death in ICU",
+            "count": 9,
+            "percentage": 27.3
+          },
+          {
+            "label": "Still in Admission",
+            "count": 1,
+            "percentage": 3.0
+          },
+          {
+            "label": "Transfer to Another Facility",
+            "count": 2,
+            "percentage": 6.1
+          },
+          {
+            "label": "Discharge Home From ICU",
+            "count": 2,
+            "percentage": 6.1
+          }
+        ],
+        "diagnosisCategory": [
+          {
+            "label": "NCD",
+            "count": 13,
+            "percentage": 39.4
+          },
+          {
+            "label": "Infectious",
+            "count": 7,
+            "percentage": 21.2
+          },
+          {
+            "label": "Surgery",
+            "count": 8,
+            "percentage": 24.2
+          },
+          {
+            "label": "Other",
+            "count": 5,
+            "percentage": 15.2
+          }
+        ],
+        "icdChapter": [
+          {
+            "label": "Circulatory",
+            "count": 5,
+            "percentage": 15.2
+          },
+          {
+            "label": "Digestive",
+            "count": 5,
+            "percentage": 15.2
+          },
+          {
+            "label": "Endocrine / Metabolic",
+            "count": 2,
+            "percentage": 6.1
+          },
+          {
+            "label": "Genitourinary",
+            "count": 1,
+            "percentage": 3.0
+          },
+          {
+            "label": "Health Status / Contact",
+            "count": 1,
+            "percentage": 3.0
+          },
+          {
+            "label": "Infectious / Parasitic",
+            "count": 1,
+            "percentage": 3.0
+          },
+          {
+            "label": "Injury / Poisoning",
+            "count": 2,
+            "percentage": 6.1
+          },
+          {
+            "label": "Neoplasms",
+            "count": 1,
+            "percentage": 3.0
+          },
+          {
+            "label": "Nervous System",
+            "count": 3,
+            "percentage": 9.1
+          },
+          {
+            "label": "Pregnancy / Childbirth",
+            "count": 5,
+            "percentage": 15.2
+          },
+          {
+            "label": "Respiratory",
+            "count": 3,
+            "percentage": 9.1
+          },
+          {
+            "label": "Symptoms / Abnormal Findings",
+            "count": 4,
+            "percentage": 12.1
+          }
+        ],
+        "primaryDiagnosisCounts": [
+          {
+            "label": "E11.10 - Type 2 diabetes mellitus with ketoacidosis without coma",
+            "count": 2
+          },
+          {
+            "label": "I63 - Cerebral infarction",
+            "count": 2
+          },
+          {
+            "label": "O72 - Postpartum hemorrhage",
+            "count": 2
+          },
+          {
+            "label": "R57.0 - Cardiogenic shock",
+            "count": 2
+          },
+          {
+            "label": "B50.0 - Plasmodium falciparum malaria with cerebral complications",
+            "count": 1
+          },
+          {
+            "label": "C62.00 - Malignant neoplasm of unspecified undescended testis",
+            "count": 1
+          },
+          {
+            "label": "G03.8 - Meningitis due to other specified causes",
+            "count": 1
+          },
+          {
+            "label": "G61.0 - Guillain-Barre syndrome",
+            "count": 1
+          },
+          {
+            "label": "G93.41 - Metabolic encephalopathy",
+            "count": 1
+          },
+          {
+            "label": "I26 - Pulmonary embolism",
+            "count": 1
+          },
+          {
+            "label": "I48.2 - Chronic atrial fibrillation",
+            "count": 1
+          },
+          {
+            "label": "I61.0 - Nontraumatic intracerebral hemorrhage in hemisphere, subcortical",
+            "count": 1
+          },
+          {
+            "label": "J44.1 - Chronic obstructive pulmonary disease with (acute) exacerbation",
+            "count": 1
+          },
+          {
+            "label": "J69.0 - Pneumonitis due to inhalation of food and vomit",
+            "count": 1
+          },
+          {
+            "label": "J96.01 - Acute respiratory failure with hypoxia",
+            "count": 1
+          },
+          {
+            "label": "K35.2 - Acute appendicitis with generalized peritonitis",
+            "count": 1
+          },
+          {
+            "label": "K35.21 - Acute appendicitis with generalized peritonitis, with abscess",
+            "count": 1
+          },
+          {
+            "label": "K35.32 - Acute appendicitis with perforation and localized peritonitis, without abscess",
+            "count": 1
+          },
+          {
+            "label": "K72.11 - Chronic hepatic failure with coma",
+            "count": 1
+          },
+          {
+            "label": "K74 - Fibrosis and cirrhosis of liver",
+            "count": 1
+          },
+          {
+            "label": "N18.6 - End stage renal disease",
+            "count": 1
+          },
+          {
+            "label": "O14 - Pre-eclampsia",
+            "count": 1
+          },
+          {
+            "label": "O15 - Eclampsia",
+            "count": 1
+          },
+          {
+            "label": "O71.1 - Rupture of uterus during labor",
+            "count": 1
+          },
+          {
+            "label": "R57 - Shock, not elsewhere classified",
+            "count": 1
+          },
+          {
+            "label": "R65.21 - Severe sepsis with septic shock",
+            "count": 1
+          },
+          {
+            "label": "S02.0XXA - Fracture of vault of skull, initial encounter for closed fracture",
+            "count": 1
+          },
+          {
+            "label": "T31.50 - Burns involving 50-59% of body surface with 0% to 9% third degree burns",
+            "count": 1
+          },
+          {
+            "label": "Z93.2 - Ileostomy status",
+            "count": 1
+          }
+        ]
+      },
+      "mortalityReview": {
+        "summary": {
+          "deathCases": 9,
+          "mortalityRate": 27.3,
+          "meanAge": 56.67,
+          "medianAge": 60.0,
+          "meanLosDays": 2.33,
+          "medianLosDays": 2.0
+        },
+        "diagnosisCategory": [
+          {
+            "label": "NCD",
+            "count": 6,
+            "percentage": 66.7
+          },
+          {
+            "label": "Infectious",
+            "count": 0,
+            "percentage": 0.0
+          },
+          {
+            "label": "Surgery",
+            "count": 1,
+            "percentage": 11.1
+          },
+          {
+            "label": "Other",
+            "count": 2,
+            "percentage": 22.2
+          }
+        ],
+        "icdChapter": [
+          {
+            "label": "Circulatory",
+            "count": 2,
+            "percentage": 22.2
+          },
+          {
+            "label": "Digestive",
+            "count": 3,
+            "percentage": 33.3
+          },
+          {
+            "label": "Endocrine / Metabolic",
+            "count": 1,
+            "percentage": 11.1
+          },
+          {
+            "label": "Injury / Poisoning",
+            "count": 1,
+            "percentage": 11.1
+          },
+          {
+            "label": "Neoplasms",
+            "count": 1,
+            "percentage": 11.1
+          },
+          {
+            "label": "Symptoms / Abnormal Findings",
+            "count": 1,
+            "percentage": 11.1
+          }
+        ],
+        "losDistribution": [
+          {
+            "label": "1 day",
+            "count": 2,
+            "percentage": 22.2
+          },
+          {
+            "label": "2–3 days",
+            "count": 6,
+            "percentage": 66.7
+          },
+          {
+            "label": "4–7 days",
+            "count": 1,
+            "percentage": 11.1
+          },
+          {
+            "label": "8+ days",
+            "count": 0,
+            "percentage": 0.0
+          }
+        ],
+        "admissionSource": [
+          {
+            "label": "Operation Theater",
+            "count": 3,
+            "percentage": 33.3
+          },
+          {
+            "label": "Source Not Captured",
+            "count": 6,
+            "percentage": 66.7
+          }
+        ],
+        "primaryDiagnosisCounts": [
+          {
+            "label": "C62.00 - Malignant neoplasm of unspecified undescended testis",
+            "count": 1
+          },
+          {
+            "label": "E11.10 - Type 2 diabetes mellitus with ketoacidosis without coma",
+            "count": 1
+          },
+          {
+            "label": "I61.0 - Nontraumatic intracerebral hemorrhage in hemisphere, subcortical",
+            "count": 1
+          },
+          {
+            "label": "I63 - Cerebral infarction",
+            "count": 1
+          },
+          {
+            "label": "K35.32 - Acute appendicitis with perforation and localized peritonitis, without abscess",
+            "count": 1
+          },
+          {
+            "label": "K72.11 - Chronic hepatic failure with coma",
+            "count": 1
+          },
+          {
+            "label": "K74 - Fibrosis and cirrhosis of liver",
+            "count": 1
+          },
+          {
+            "label": "R57.0 - Cardiogenic shock",
+            "count": 1
+          },
+          {
+            "label": "T31.50 - Burns involving 50-59% of body surface with 0% to 9% third degree burns",
+            "count": 1
+          }
+        ],
+        "deathCases": [
+          {
+            "caseId": "OCT-D001",
+            "ageGroup": "60–79",
+            "sex": "Male",
+            "ward": "HDU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "NCD",
+            "icdChapter": "Symptoms / Abnormal Findings",
+            "losDays": 7,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D002",
+            "ageGroup": "18–39",
+            "sex": "Female",
+            "ward": "HDU",
+            "admissionSource": "Operation Theater",
+            "diagnosisCategory": "Other",
+            "icdChapter": "Injury / Poisoning",
+            "losDays": 2,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D003",
+            "ageGroup": "40–59",
+            "sex": "Male",
+            "ward": "HDU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "NCD",
+            "icdChapter": "Neoplasms",
+            "losDays": 1,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D004",
+            "ageGroup": "18–39",
+            "sex": "Male",
+            "ward": "HDU",
+            "admissionSource": "Operation Theater",
+            "diagnosisCategory": "NCD",
+            "icdChapter": "Endocrine / Metabolic",
+            "losDays": 2,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D005",
+            "ageGroup": "60–79",
+            "sex": "Female",
+            "ward": "HDU",
+            "admissionSource": "Operation Theater",
+            "diagnosisCategory": "Other",
+            "icdChapter": "Digestive",
+            "losDays": 1,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D006",
+            "ageGroup": "40–59",
+            "sex": "Male",
+            "ward": "HDU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "Surgery",
+            "icdChapter": "Digestive",
+            "losDays": 2,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D007",
+            "ageGroup": "60–79",
+            "sex": "Male",
+            "ward": "HDU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "NCD",
+            "icdChapter": "Digestive",
+            "losDays": 2,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D008",
+            "ageGroup": "60–79",
+            "sex": "Male",
+            "ward": "HDU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "NCD",
+            "icdChapter": "Circulatory",
+            "losDays": 2,
+            "disposition": "Death in ICU"
+          },
+          {
+            "caseId": "OCT-D009",
+            "ageGroup": "80+",
+            "sex": "Female",
+            "ward": "HDU",
+            "admissionSource": "Source Not Captured",
+            "diagnosisCategory": "NCD",
+            "icdChapter": "Circulatory",
+            "losDays": 2,
+            "disposition": "Death in ICU"
+          }
+        ]
+      }
+    }
+  }
+}

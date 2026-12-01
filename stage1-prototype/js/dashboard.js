@@ -42,7 +42,7 @@
 
 
 
-const DATA_URL = "./data/icu_monthly_data_all.json";
+const DATA_URL = "../data/icu_monthly_data_all.json";
 
 
 
